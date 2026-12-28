@@ -11,7 +11,7 @@ from pypdf import PdfReader
 app = Flask(__name__)
 
 # ---------------------------------------------------------
-# 1. Pure-Python BM25 + PDF Threat Knowledge RAG (Zero Bloat)
+# 1. Pure-Python BM25 + PDF Threat Knowledge RAG
 # ---------------------------------------------------------
 _RE_WORD   = re.compile(r"\w+")
 _RE_THINK  = re.compile(r"<think>.*?</think>", flags=re.DOTALL)
@@ -292,7 +292,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     gap: 8px;
   }
 
-  /* Header Card — Rich Warm Beige Swirl on Laptop */
   .hero-banner {
     width: 100%;
     border-radius: 14px;
@@ -331,7 +330,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   .hero-mobile-pill { display: none; }
 
-  /* White Input Console */
   .island-console {
     width: 100%;
     background: #ffffff;
@@ -402,7 +400,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   .btn-outline:hover { background: #efe6d8; border-color: #056045; color: #056045; }
 
-  /* Status / Verdict Bar */
   .status-bar {
     width: 100%;
     border-radius: 12px;
@@ -488,7 +485,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .status-scanning .status-sub, .status-scanning .status-sub-m { color: #1e5945; }
   .status-scanning .status-badge { background: #056045; }
 
-  /* Agents Section — Desktop: 3 Rich Sand Columns */
   .cs-seg-bar { display: none; }
   .agents-deck {
     display: grid;
@@ -553,7 +549,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .agent-sand-body::-webkit-scrollbar, .rag-clean-box::-webkit-scrollbar { width: 4px; }
   .agent-sand-body::-webkit-scrollbar-thumb, .rag-clean-box::-webkit-scrollbar-thumb { background: #b5a184; border-radius: 999px; }
 
-  /* Capabilities Strip */
   .cap-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -583,7 +578,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     justify-content: center;
   }
 
-  /* RAG Accordion */
   details.island-rag-mini {
     width: 100%;
     background: #e6d9c3;
@@ -630,7 +624,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   .rag-chunk-card:last-child { margin-bottom: 0; }
 
-  /* ================= MOBILE FULL-WIDTH NATIVE APP (<= 900px) ================= */
   @media (max-width: 900px) {
     html, body { background: #f8f6f2; }
     .app-shell { padding: 8px 10px 18px 10px; gap: 8px; }
@@ -1016,7 +1009,6 @@ clearBtn.addEventListener('click', () => {
 </html>
 """
 
-@app.route("/", methods=["GET"])
 def home():
     page = (
         HTML_TEMPLATE
@@ -1026,7 +1018,6 @@ def home():
     )
     return page, 200, {"Content-Type": "text/html; charset=utf-8"}
 
-@app.route("/api/scan", methods=["POST"])
 def api_scan():
     payload = request.get_json(silent=True) or {}
     user_text = str(payload.get("message", "")).strip()
@@ -1088,6 +1079,16 @@ def api_scan():
         })
     except Exception as exc:
         return jsonify({"error": str(exc)[:180]}), 500
+
+@app.route("/", methods=["GET", "POST"])
+def root_handler():
+    return api_scan() if request.method == "POST" else home()
+
+@app.route("/<path:path>", methods=["GET", "POST"])
+def catch_all(path):
+    if path.endswith("favicon.ico"):
+        return "", 204
+    return api_scan() if request.method == "POST" else home()
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False)
