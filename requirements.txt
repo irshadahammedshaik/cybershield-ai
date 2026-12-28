@@ -1,0 +1,7 @@
+gradio>=6.0.0
+groq
+langchain-core
+langchain-groq
+langchain-text-splitters
+pypdf
+rank-bm25
