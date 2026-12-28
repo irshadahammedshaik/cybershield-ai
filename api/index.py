@@ -203,10 +203,10 @@ def md_to_html(text):
     out, in_ul, in_ol = [], False, False
 
     def fmt(s):
-        s = _RE_BOLD.sub(r"<strong style='color:#1b1f1d;'>\1</strong>", s)
+        s = _RE_BOLD.sub(r"<strong style='color:#1e2220;'>\1</strong>", s)
         s = _RE_ITALIC.sub(r"<em>\1</em>", s)
         s = _RE_CODE.sub(
-            r"<code style='background:#d8cab3;color:#056045;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all;'>\1</code>",
+            r"<code style='background:#e7dfd3;color:#056045;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all;'>\1</code>",
             s
         )
         return s
@@ -220,23 +220,23 @@ def md_to_html(text):
         if line.startswith("#"):
             if in_ul: out.append("</ul>"); in_ul = False
             if in_ol: out.append("</ol>"); in_ol = False
-            out.append(f"<div style='color:#1b1f1d;font-weight:600;margin:5px 0 2px 0;font-size:13px;'>{fmt(_RE_HEAD.sub('', line))}</div>")
+            out.append(f"<div style='color:#1e2220;font-weight:600;margin:5px 0 2px 0;font-size:13px;'>{fmt(_RE_HEAD.sub('', line))}</div>")
         elif _RE_UL.match(line):
             if in_ol: out.append("</ol>"); in_ol = False
             if not in_ul:
                 out.append("<ul style='margin:3px 0 5px 16px;padding:0;list-style-type:disc;'>")
                 in_ul = True
-            out.append(f"<li style='margin:3px 0;color:#33302c;'>{fmt(_RE_UL.sub('', line))}</li>")
+            out.append(f"<li style='margin:3px 0;color:#3f3d39;'>{fmt(_RE_UL.sub('', line))}</li>")
         elif _RE_OL.match(line):
             if in_ul: out.append("</ul>"); in_ul = False
             if not in_ol:
                 out.append("<ol style='margin:3px 0 5px 16px;padding:0;'>")
                 in_ol = True
-            out.append(f"<li style='margin:3px 0;color:#33302c;'>{fmt(_RE_OL.sub('', line))}</li>")
+            out.append(f"<li style='margin:3px 0;color:#3f3d39;'>{fmt(_RE_OL.sub('', line))}</li>")
         else:
             if in_ul: out.append("</ul>"); in_ul = False
             if in_ol: out.append("</ol>"); in_ol = False
-            out.append(f"<p style='margin:3px 0;color:#33302c;'>{fmt(line)}</p>")
+            out.append(f"<p style='margin:3px 0;color:#3f3d39;'>{fmt(line)}</p>")
 
     if in_ul: out.append("</ul>")
     if in_ol: out.append("</ol>")
@@ -244,7 +244,7 @@ def md_to_html(text):
 
 def render_rag_html(pdf_ctx):
     if not pdf_ctx or not str(pdf_ctx).strip():
-        return "<span style='color:#5e5952;font-style:italic;font-size:12px;'>Run a scan to view matched excerpts from cybershield_threat_knowledge_base.pdf.</span>"
+        return "<span style='color:#76726b;font-style:italic;font-size:12px;'>Run a scan to view matched excerpts from cybershield_threat_knowledge_base.pdf.</span>"
     parts = [p.strip() for p in str(pdf_ctx).split("\n\n---\n\n") if p.strip()]
     cards = []
     for idx, chunk in enumerate(parts, 1):
@@ -252,13 +252,13 @@ def render_rag_html(pdf_ctx):
         cards.append(
             f"<div class='rag-chunk-card'>"
             f"<div style='font-size:10px;font-weight:700;letter-spacing:0.6px;color:#056045;text-transform:uppercase;margin-bottom:3px;'>Matched PDF Excerpt #{idx}</div>"
-            f"<div style='color:#33302c;font-size:12px;line-height:1.45;overflow-wrap:anywhere;'>{safe_chunk}</div>"
+            f"<div style='color:#3f3d39;font-size:12px;line-height:1.45;overflow-wrap:anywhere;'>{safe_chunk}</div>"
             f"</div>"
         )
     return "".join(cards)
 
 # ---------------------------------------------------------
-# 4. Exact Approved Phone & High-Contrast Laptop UI
+# 4. Unified Phone & Laptop UI (100% Same Exact Phone Palette)
 # ---------------------------------------------------------
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
@@ -275,8 +275,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   html, body {
     margin: 0;
     padding: 0;
-    background: #f7f3eb;
-    color: #1e2220;
+    background: #f8f6f2;
+    color: #232725;
     font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -292,17 +292,17 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     gap: 8px;
   }
 
+  /* Header Card — Exact Soft Phone Palette */
   .hero-banner {
     width: 100%;
     border-radius: 14px;
-    border: 1.5px solid #c2ae91;
-    padding: 10px 22px;
+    border: 1px solid #ebe4da;
+    padding: 11px 22px;
     text-align: center;
-    box-shadow: 0 3px 10px rgba(68, 52, 30, 0.08);
     background:
-      radial-gradient(ellipse 68% 80% at 50% 50%, rgba(196, 169, 134, 0.55) 0%, rgba(231, 218, 197, 0) 72%),
-      repeating-radial-gradient(circle at 50% 60%, rgba(155, 126, 88, 0.28) 0px, rgba(155, 126, 88, 0.28) 18px, transparent 18px, transparent 46px),
-      #e7dac5;
+      radial-gradient(ellipse 65% 70% at 50% 50%, rgba(235, 221, 206, 0.78) 0%, rgba(248, 246, 242, 0) 70%),
+      repeating-radial-gradient(circle at 50% 60%, rgba(214, 196, 177, 0.16) 0px, rgba(214, 196, 177, 0.16) 18px, transparent 18px, transparent 48px),
+      #f9f6f1;
   }
   .hero-row {
     display: inline-flex;
@@ -316,27 +316,28 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     gap: 7px;
   }
   .hero-title {
-    color: #1e2220;
+    color: #232725;
     font-size: 20px;
     font-weight: 600;
     letter-spacing: -0.4px;
   }
   .hero-sub-desktop {
-    color: #4a453e;
+    color: #5c5851;
     font-size: 13px;
     max-width: 780px;
     margin: 3px auto 0 auto;
-    line-height: 1.38;
+    line-height: 1.4;
   }
   .hero-mobile-pill { display: none; }
 
+  /* Crisp White Input Console */
   .island-console {
     width: 100%;
     background: #ffffff;
-    border: 1.5px solid #c6b59c;
+    border: 1px solid #e6dfd5;
     border-radius: 14px;
     padding: 10px 12px;
-    box-shadow: 0 6px 18px rgba(60, 46, 28, 0.08);
+    box-shadow: 0 5px 16px rgba(45, 38, 28, 0.04);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -344,9 +345,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .island-console textarea {
     width: 100%;
     resize: none;
-    background: #faf7f1;
-    color: #1e2220;
-    border: 1.5px solid #cbbba4;
+    background: #faf8f5;
+    color: #232725;
+    border: 1px solid #dfd7cb;
     border-radius: 10px;
     font-family: inherit;
     font-size: 14px;
@@ -358,9 +359,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .island-console textarea:focus {
     background: #ffffff;
     border-color: #056045;
-    box-shadow: 0 0 0 3px rgba(5, 96, 69, 0.18);
+    box-shadow: 0 0 0 3px rgba(5, 96, 69, 0.14);
   }
-  .island-console textarea::placeholder { color: #7e786f; }
+  .island-console textarea::placeholder { color: #9a948b; }
 
   .btn-row {
     display: flex;
@@ -389,8 +390,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     min-width: 72px;
     height: 38px;
     background: #ffffff;
-    color: #1e2220;
-    border: 1.5px solid #bfa98d;
+    color: #2c302e;
+    border: 1px solid #d5cdc1;
     border-radius: 9px;
     font-family: inherit;
     font-weight: 500;
@@ -398,13 +399,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     cursor: pointer;
     transition: all 0.15s ease;
   }
-  .btn-outline:hover { background: #efe6d8; border-color: #056045; color: #056045; }
+  .btn-outline:hover { background: #f4efe8; border-color: #056045; color: #056045; }
 
+  /* Status / Verdict Bar — Exact Soft Phone Palette */
   .status-bar {
     width: 100%;
     border-radius: 12px;
-    padding: 9px 14px;
-    box-shadow: 0 3px 10px rgba(68, 52, 30, 0.07);
+    padding: 10px 14px;
   }
   .status-top {
     display: flex;
@@ -420,7 +421,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   .status-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; }
-  .status-sep { color: #b8a489; }
+  .status-sep { color: #d4cabd; }
   .status-msg-desktop { flex: 1 1 auto; min-width: 0; }
   .status-msg-mobile { display: none; }
   .status-title { font-size: 13.5px; font-weight: 600; }
@@ -443,7 +444,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .cs-spinner {
     width: 13px;
     height: 13px;
-    border: 2px solid #8ec9b0;
+    border: 2px solid #b9dacb;
     border-top-color: #056045;
     border-radius: 50%;
     animation: cs-spin 0.7s linear infinite;
@@ -451,40 +452,41 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     display: inline-block;
   }
 
-  .status-idle { background: #e6d9c3; border: 1.5px solid #c2ae91; }
-  .status-idle .status-dot { background: #056045; box-shadow: 0 0 0 3px #bdd5cb; }
+  .status-idle { background: #f3ede4; border: 1px solid #e2d9cd; }
+  .status-idle .status-dot { background: #056045; box-shadow: 0 0 0 3px #e2d9cd; }
   .status-idle .status-tag { color: #056045; }
-  .status-idle .status-title, .status-idle .status-title-m { color: #1e2220; }
-  .status-idle .status-sub, .status-idle .status-sub-m { color: #4d4841; }
+  .status-idle .status-title, .status-idle .status-title-m { color: #232725; }
+  .status-idle .status-sub, .status-idle .status-sub-m { color: #6c6962; }
   .status-idle .status-badge { background: #056045; }
 
-  .status-scam { background: #fbd5d2; border: 1.5px solid #de7f78; }
-  .status-scam .status-dot { background: #b91c1c; box-shadow: 0 0 0 3px #f2b4af; }
+  .status-scam { background: #fdf0ef; border: 1px solid #f5c2be; }
+  .status-scam .status-dot { background: #b91c1c; box-shadow: 0 0 0 3px #f5c2be; }
   .status-scam .status-tag { color: #b91c1c; }
   .status-scam .status-title, .status-scam .status-title-m { color: #7f1d1d; }
   .status-scam .status-sub, .status-scam .status-sub-m { color: #991b1b; }
   .status-scam .status-badge { background: #b91c1c; }
 
-  .status-warn { background: #fce4b4; border: 1.5px solid #d9a042; }
-  .status-warn .status-dot { background: #b45309; box-shadow: 0 0 0 3px #f0c97d; }
+  .status-warn { background: #fef7e8; border: 1px solid #f3d7a0; }
+  .status-warn .status-dot { background: #b45309; box-shadow: 0 0 0 3px #f3d7a0; }
   .status-warn .status-tag { color: #b45309; }
   .status-warn .status-title, .status-warn .status-title-m { color: #78350f; }
   .status-warn .status-sub, .status-warn .status-sub-m { color: #92400e; }
   .status-warn .status-badge { background: #b45309; }
 
-  .status-safe { background: #d4eee1; border: 1.5px solid #6cb596; }
-  .status-safe .status-dot { background: #056045; box-shadow: 0 0 0 3px #a4d9c2; }
+  .status-safe { background: #eaf5f0; border: 1px solid #b7dfd0; }
+  .status-safe .status-dot { background: #056045; box-shadow: 0 0 0 3px #b7dfd0; }
   .status-safe .status-tag { color: #056045; }
   .status-safe .status-title, .status-safe .status-title-m { color: #054733; }
-  .status-safe .status-sub, .status-safe .status-sub-m { color: #195642; }
+  .status-safe .status-sub, .status-safe .status-sub-m { color: #1e614b; }
   .status-safe .status-badge { background: #056045; }
 
-  .status-scanning { background: #d8efe5; border: 1.5px solid #75bba0; }
+  .status-scanning { background: #edf5f1; border: 1px solid #b9dacb; }
   .status-scanning .status-tag { color: #056045; }
   .status-scanning .status-title, .status-scanning .status-title-m { color: #054733; }
-  .status-scanning .status-sub, .status-scanning .status-sub-m { color: #1e5945; }
+  .status-scanning .status-sub, .status-scanning .status-sub-m { color: #2b6b56; }
   .status-scanning .status-badge { background: #056045; }
 
+  /* Agents Section — Exact Soft Phone Sand Palette */
   .cs-seg-bar { display: none; }
   .agents-deck {
     display: grid;
@@ -493,11 +495,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     width: 100%;
   }
   .agent-sand-card {
-    background: #e6d9c3;
-    border: 1.5px solid #c2ae91;
+    background: #f3ede4;
+    border: 1px solid #e7dfd4;
     border-radius: 14px;
-    padding: 12px 14px;
-    box-shadow: 0 3px 10px rgba(68, 52, 30, 0.08);
+    padding: 13px 14px;
     height: calc(100vh - 375px);
     min-height: 195px;
     max-height: 330px;
@@ -510,25 +511,24 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     display: flex;
     align-items: center;
     gap: 9px;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid #c9b69a;
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid #e4dcd1;
     flex: 0 0 auto;
   }
   .agent-icon-circle {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: #d5c3a7;
-    border: 1px solid #bda787;
+    background: #ebe4d9;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .agent-title { color: #1e2220; font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+  .agent-title { color: #232725; font-size: 13.5px; font-weight: 600; line-height: 1.2; }
   .agent-model {
-    color: #5e5952;
+    color: #76726b;
     font-size: 10.5px;
     font-family: ui-monospace, SFMono-Regular, monospace;
     margin-top: 2px;
@@ -542,13 +542,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     padding-right: 4px;
     font-size: 13px;
     line-height: 1.48;
-    color: #33302c;
+    color: #3f3d39;
     overflow-wrap: anywhere;
     word-break: break-word;
   }
   .agent-sand-body::-webkit-scrollbar, .rag-clean-box::-webkit-scrollbar { width: 4px; }
-  .agent-sand-body::-webkit-scrollbar-thumb, .rag-clean-box::-webkit-scrollbar-thumb { background: #b5a184; border-radius: 999px; }
+  .agent-sand-body::-webkit-scrollbar-thumb, .rag-clean-box::-webkit-scrollbar-thumb { background: #d4cabd; border-radius: 999px; }
 
+  /* Capabilities Strip — Exact Soft Phone Sand Palette */
   .cap-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -556,11 +557,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     width: 100%;
   }
   .cap-card {
-    background: #e6d9c3;
-    border: 1.5px solid #c2ae91;
+    background: #f3ede4;
+    border: 1px solid #e7dfd4;
     border-radius: 10px;
     padding: 8px 11px;
-    box-shadow: 0 2px 8px rgba(68, 52, 30, 0.07);
     display: flex;
     align-items: center;
     gap: 9px;
@@ -570,21 +570,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: #d5c3a7;
-    border: 1px solid #bda787;
+    background: #ebe4d9;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
+  /* RAG Accordion — Exact Soft Phone Sand Palette */
   details.island-rag-mini {
     width: 100%;
-    background: #e6d9c3;
-    border: 1.5px solid #c2ae91;
+    background: #f3ede4;
+    border: 1px solid #e4dcd1;
     border-radius: 10px;
-    padding: 7px 12px;
-    box-shadow: 0 2px 8px rgba(68, 52, 30, 0.07);
+    padding: 8px 12px;
   }
   details.island-rag-mini summary {
     list-style: none;
@@ -593,7 +592,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    color: #1e2220;
+    color: #232725;
     font-weight: 600;
     font-size: 12.5px;
     user-select: none;
@@ -607,8 +606,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   details.island-rag-mini[open] .rag-arrow { transform: rotate(-90deg); }
   .rag-clean-box {
-    background: #f7f3eb;
-    border: 1px solid #c2ae91;
+    background: #faf8f5;
+    border: 1px solid #e4dcd1;
     border-radius: 9px;
     padding: 9px;
     max-height: 200px;
@@ -617,27 +616,21 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   .rag-chunk-card {
     background: #ffffff;
-    border: 1px solid #c9b69a;
+    border: 1px solid #e4dcd1;
     border-radius: 9px;
     padding: 9px 11px;
     margin-bottom: 7px;
   }
   .rag-chunk-card:last-child { margin-bottom: 0; }
 
+  /* ================= MOBILE LAYOUT (<= 900px) ================= */
   @media (max-width: 900px) {
-    html, body { background: #f8f6f2; }
     .app-shell { padding: 8px 10px 18px 10px; gap: 8px; }
 
     .hero-banner {
-      border: 1px solid #ebe4da;
-      box-shadow: none;
       padding: 10px 13px;
       border-radius: 12px;
       text-align: left;
-      background:
-        radial-gradient(ellipse 65% 70% at 50% 50%, rgba(235,221,206,0.78) 0%, rgba(248,246,242,0) 70%),
-        repeating-radial-gradient(circle at 50% 60%, rgba(214,196,177,0.16) 0px, rgba(214,196,177,0.16) 18px, transparent 18px, transparent 48px),
-        #f9f6f1;
     }
     .hero-row { display: flex; align-items: center; justify-content: space-between; width: 100%; }
     .hero-title { font-size: 17px; }
@@ -656,28 +649,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       flex-shrink: 0;
     }
 
-    .island-console {
-      border: 1px solid #e6dfd5;
-      box-shadow: 0 5px 16px rgba(45, 38, 28, 0.04);
-      padding: 10px;
-      border-radius: 13px;
-    }
-    .island-console textarea {
-      background: #faf8f5;
-      border: 1px solid #dfd7cb;
-      font-size: 15px;
-      padding: 9px 11px;
-      min-height: 58px;
-    }
+    .island-console { padding: 10px; border-radius: 13px; }
+    .island-console textarea { font-size: 15px; padding: 9px 11px; min-height: 58px; }
     .btn-green, .btn-outline { height: 42px; font-size: 13.5px; }
-    .btn-outline { border: 1px solid #d5cdc1; }
 
-    .status-bar { padding: 10px 12px; border-radius: 12px; box-shadow: none; }
-    .status-idle { background: #f3ede4; border: 1px solid #e2d9cd; }
-    .status-scam { background: #fdf0ef; border: 1px solid #f5c2be; }
-    .status-warn { background: #fef7e8; border: 1px solid #f3d7a0; }
-    .status-safe { background: #eaf5f0; border: 1px solid #b7dfd0; }
-    .status-scanning { background: #edf5f1; border: 1px solid #b9dacb; }
+    .status-bar { padding: 10px 12px; }
     .status-sep, .status-msg-desktop { display: none; }
     .status-msg-mobile { display: block; margin-top: 5px; line-height: 1.35; }
 
@@ -718,9 +694,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     .agents-deck { display: block; width: 100%; }
     .agent-sand-card {
       display: none;
-      background: #f3ede4;
-      border: 1px solid #e7dfd4;
-      box-shadow: none;
       width: 100%;
       height: auto;
       min-height: 165px;
@@ -729,29 +702,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border-radius: 13px;
     }
     .agent-sand-card.active-card { display: flex; }
-    .agent-card-head { border-bottom-color: #e4dcd1; }
-    .agent-icon-circle, .cap-icon-circle { background: #ebe4d9; border: none; }
     .agent-sand-body { font-size: 13px; line-height: 1.5; }
 
     .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-    .cap-card {
-      background: #f3ede4;
-      border: 1px solid #e7dfd4;
-      box-shadow: none;
-      padding: 8px 10px;
-      gap: 8px;
-      border-radius: 10px;
-    }
+    .cap-card { padding: 8px 10px; gap: 8px; }
     .cap-sub { display: none; }
 
-    details.island-rag-mini {
-      background: #f3ede4;
-      border: 1px solid #e4dcd1;
-      box-shadow: none;
-      padding: 9px 12px;
-      border-radius: 11px;
-    }
-    .rag-clean-box { background: #faf8f5; border-color: #e4dcd1; }
+    details.island-rag-mini { padding: 9px 12px; border-radius: 11px; }
   }
 </style>
 </head>
@@ -770,7 +727,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <span class="hero-mobile-pill">EN · HI · TE</span>
     </div>
     <div class="hero-sub-desktop">
-      An intelligent multi-agent AI shield that instantly verifies <strong style="color:#1e2220;">SMS, WhatsApp messages, emails, and links</strong> across English, Hindi, and Telugu — powered by Groq LLMs and live Threat Intelligence RAG.
+      An intelligent multi-agent AI shield that instantly verifies <strong style="color:#232725;">SMS, WhatsApp messages, emails, and links</strong> across English, Hindi, and Telugu — powered by Groq LLMs and live Threat Intelligence RAG.
     </div>
   </div>
 
@@ -811,78 +768,78 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div id="card1" class="agent-sand-card active-card">
       <div class="agent-card-head">
         <div class="agent-icon-circle">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><circle cx="11" cy="11" r="3"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><circle cx="11" cy="11" r="3"/></svg>
         </div>
         <div style="min-width:0;flex:1;">
           <div class="agent-title">Agent 1 · Scanner</div>
           <div id="model1" class="agent-model">__FAST_MODEL__</div>
         </div>
       </div>
-      <div id="body1" class="agent-sand-body"><p style="margin:0;color:#57524b;font-style:italic;">Paste any SMS, WhatsApp message, email, or link above and tap <strong style="color:#1b1f1d;">Check Message</strong> to see live AI analysis.</p></div>
+      <div id="body1" class="agent-sand-body"><p style="margin:0;color:#6c6962;font-style:italic;">Paste any SMS, WhatsApp message, email, or link above and tap <strong style="color:#1e2220;">Check Message</strong> to see live AI analysis.</p></div>
     </div>
 
     <div id="card2" class="agent-sand-card">
       <div class="agent-card-head">
         <div class="agent-icon-circle">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         </div>
         <div style="min-width:0;flex:1;">
           <div class="agent-title">Agent 2 · Threat Analyst</div>
           <div id="model2" class="agent-model">__SMART_MODEL__</div>
         </div>
       </div>
-      <div id="body2" class="agent-sand-body"><p style="margin:0;color:#57524b;font-style:italic;">Paste any SMS, WhatsApp message, email, or link above and tap <strong style="color:#1b1f1d;">Check Message</strong> to see live AI analysis.</p></div>
+      <div id="body2" class="agent-sand-body"><p style="margin:0;color:#6c6962;font-style:italic;">Paste any SMS, WhatsApp message, email, or link above and tap <strong style="color:#1e2220;">Check Message</strong> to see live AI analysis.</p></div>
     </div>
 
     <div id="card3" class="agent-sand-card">
       <div class="agent-card-head">
         <div class="agent-icon-circle">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3.5V12c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6.5L12 3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3.5V12c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6.5L12 3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>
         </div>
         <div style="min-width:0;flex:1;">
           <div class="agent-title">Agent 3 · Safety Advisor</div>
           <div id="model3" class="agent-model">__SMART_MODEL__</div>
         </div>
       </div>
-      <div id="body3" class="agent-sand-body"><p style="margin:0;color:#57524b;font-style:italic;">Paste any SMS, WhatsApp message, email, or link above and tap <strong style="color:#1b1f1d;">Check Message</strong> to see live AI analysis.</p></div>
+      <div id="body3" class="agent-sand-body"><p style="margin:0;color:#6c6962;font-style:italic;">Paste any SMS, WhatsApp message, email, or link above and tap <strong style="color:#1e2220;">Check Message</strong> to see live AI analysis.</p></div>
     </div>
   </div>
 
   <div class="cap-grid">
     <div class="cap-card">
       <div class="cap-icon-circle">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
       </div>
       <div style="min-width:0;">
-        <div style="color:#1e2220;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Banking & UPI</div>
-        <div class="cap-sub" style="color:#57524b;font-size:10.5px;">KYC, OTP & collect traps</div>
+        <div style="color:#232725;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Banking & UPI</div>
+        <div class="cap-sub" style="color:#706c65;font-size:10.5px;">KYC, OTP & collect traps</div>
       </div>
     </div>
     <div class="cap-card">
       <div class="cap-icon-circle">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M2 12h20"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M2 12h20"/></svg>
       </div>
       <div style="min-width:0;">
-        <div style="color:#1e2220;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Phishing URLs</div>
-        <div class="cap-sub" style="color:#57524b;font-size:10.5px;">Lookalike links & APKs</div>
+        <div style="color:#232725;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Phishing URLs</div>
+        <div class="cap-sub" style="color:#706c65;font-size:10.5px;">Lookalike links & APKs</div>
       </div>
     </div>
     <div class="cap-card">
       <div class="cap-icon-circle">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="2"><path d="M12 3l7 3.5V12c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6.5L12 3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="1.8"><path d="M12 3l7 3.5V12c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6.5L12 3z"/><path d="M9 12l2 2 4-4"/></svg>
       </div>
       <div style="min-width:0;">
-        <div style="color:#1e2220;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Multilingual RAG</div>
-        <div class="cap-sub" style="color:#57524b;font-size:10.5px;">EN · HI · TE (__CHUNK_COUNT__ chunks)</div>
+        <div style="color:#232725;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Multilingual RAG</div>
+        <div class="cap-sub" style="color:#706c65;font-size:10.5px;">EN · HI · TE (__CHUNK_COUNT__ chunks)</div>
       </div>
     </div>
     <div class="cap-card">
       <div class="cap-icon-circle">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="2"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#056045" stroke-width="1.8"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
       </div>
       <div style="min-width:0;">
-        <div style="color:#1e2220;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Social Scams</div>
-        <div class="cap-sub" style="color:#57524b;font-size:10.5px;">Digital arrest & job lures</div>
+        <div style="color:#232725;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Social Scams</div>
+        <div class="cap-sub" style="color:#706c65;font-size:10.5px;">Digital arrest & job lures</div>
       </div>
     </div>
   </div>
@@ -893,14 +850,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <span class="rag-arrow">◀</span>
     </summary>
     <div id="ragBox" class="rag-clean-box">
-      <span style="color:#5e5952;font-style:italic;font-size:12px;">Run a scan to view matched excerpts from cybershield_threat_knowledge_base.pdf.</span>
+      <span style="color:#76726b;font-style:italic;font-size:12px;">Run a scan to view matched excerpts from cybershield_threat_knowledge_base.pdf.</span>
     </div>
   </details>
 </div>
 
 <script>
-const IDLE_HTML = '<p style="margin:0;color:#57524b;font-style:italic;">Paste any SMS, WhatsApp message, email, or link above and tap <strong style="color:#1b1f1d;">Check Message</strong> to see live AI analysis.</p>';
-const RAG_IDLE  = '<span style="color:#5e5952;font-style:italic;font-size:12px;">Run a scan to view matched excerpts from cybershield_threat_knowledge_base.pdf.</span>';
+const IDLE_HTML = '<p style="margin:0;color:#6c6962;font-style:italic;">Paste any SMS, WhatsApp message, email, or link above and tap <strong style="color:#1e2220;">Check Message</strong> to see live AI analysis.</p>';
+const RAG_IDLE  = '<span style="color:#76726b;font-style:italic;font-size:12px;">Run a scan to view matched excerpts from cybershield_threat_knowledge_base.pdf.</span>';
 
 const msgInput  = document.getElementById('msgInput');
 const scanBtn   = document.getElementById('scanBtn');
@@ -953,9 +910,9 @@ async function runScan() {
   scanBtn.disabled = true;
   scanBtn.textContent = 'Scanning...';
   setStatus('scanning', 'ANALYZING', 'Scanning message & links', 'Running 3 AI agents & Threat Knowledge PDF...', 'SCANNING', true);
-  body1.innerHTML = '<p style="margin:0;color:#57524b;font-style:italic;">Inspecting URLs, urgency triggers, UPI/OTP/KYC lures, and Threat PDF patterns...</p>';
-  body2.innerHTML = '<p style="margin:0;color:#57524b;font-style:italic;">Classifying threat category, attacker trick, and 0%–100% risk score...</p>';
-  body3.innerHTML = '<p style="margin:0;color:#57524b;font-style:italic;">Preparing final verdict and 3 actionable safety steps...</p>';
+  body1.innerHTML = '<p style="margin:0;color:#6c6962;font-style:italic;">Inspecting URLs, urgency triggers, UPI/OTP/KYC lures, and Threat PDF patterns...</p>';
+  body2.innerHTML = '<p style="margin:0;color:#6c6962;font-style:italic;">Classifying threat category, attacker trick, and 0%–100% risk score...</p>';
+  body3.innerHTML = '<p style="margin:0;color:#6c6962;font-style:italic;">Preparing final verdict and 3 actionable safety steps...</p>';
 
   try {
     const res = await fetch('/api/scan', {
